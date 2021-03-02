@@ -44,3 +44,7 @@ Fidus Writer in principle supports a wide range of citation styles. Actively ign
   </editor>
 </bibl>
 ```
+
+### Lists
+
+An earlier version of the TEI guidelines recommended to use `type` attribute of list elements to specify whether it is an ordered or unordered list. DHC uses this convention. In the current version the difference is considered a matter of rendition, so it proposes `<list rend="bulleted">` and `<list rend="numbered">` instead. The follow the TEI guidelines as closely as possible, this is what we do in the TEI export.
