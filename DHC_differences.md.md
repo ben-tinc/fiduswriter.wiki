@@ -55,3 +55,8 @@ An earlier version of the TEI guidelines recommended to use `type` attribute of 
 Tables in TEI can use the `role="label"` attribute on complete `row`s and on individual `cell`s. The latter is used e.g. when the labels are in the first column of the table instead of in the first row. For consistency reasons, and because I did not see any downside to this, the TEI export currently *always* uses this attribute on `cell`s which are labels, even if they are part of a label `row` (in which case *both* the `row` and all its `cell`s have `role="label"` set).
 
 The export currently does not support cells spanning multiple rows or columns, even though both Fidus Writer and TEI do.
+
+
+### Code blocks
+
+For the moment, we just wrap every content inside a Fidus Writer `code_block` element in TEI `code` tags and be done with it. Note that we currently do not have a way to specify the programming language in use (if applicable), so we can not make use of this TEI feature.
