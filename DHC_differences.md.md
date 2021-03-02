@@ -48,3 +48,10 @@ Fidus Writer in principle supports a wide range of citation styles. Actively ign
 ### Lists
 
 An earlier version of the TEI guidelines recommended to use `type` attribute of list elements to specify whether it is an ordered or unordered list. DHC uses this convention. In the current version the difference is considered a matter of rendition, so it proposes `<list rend="bulleted">` and `<list rend="numbered">` instead. The follow the TEI guidelines as closely as possible, this is what we do in the TEI export.
+
+
+### Tables
+
+Tables in TEI can use the `role="label"` attribute on complete `row`s and on individual `cell`s. The latter is used e.g. when the labels are in the first column of the table instead of in the first row. For consistency reasons, and because I did not see any downside to this, the TEI export currently *always* uses this attribute on `cell`s which are labels, even if they are part of a label `row` (in which case *both* the `row` and all its `cell`s have `role="label"` set).
+
+The export currently does not support cells spanning multiple rows or columns, even though both Fidus Writer and TEI do.
