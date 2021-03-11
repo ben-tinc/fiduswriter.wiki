@@ -5,3 +5,4 @@ This fork of [Fiduswriter](https://github.com/fiduswriter/fiduswriter) is home o
 This is very much work in progress, YMMV.
 
 * [Differences to DHConvalidator output](DHC_differences.md)
+* [Applicability of jTEI schema](jTEI_applicability.md)
