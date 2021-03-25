@@ -14,3 +14,33 @@
 | **footnotes** | in jTEI, footnotes just appear in the main text body, leaving things such as styling and numbering to the XSLT scripts which generate the eventual publication formats; Consequently, `<div type="notes">` inside the `<back>` is not valid. | Like DHC, we render a styled and numbered sequence of `<note n="1" rend="footnote text" xml:id="ftn1">` inside a `<div type="notes">` in the `<back>`. | Depends on how backwards compatible we want to be. It would be easy enough to use the jTEI way. Else we would need to modify the schema. | 
 | **bibliography** |  uses `<div type="bibliography">` | uses `<div type="bibliogr">` (like DHC) | Frankly, I consider this a nice opportunity to get rid of this weird abbreviation. |
 | **bibliography URLs** | uses `<ref target="theURL">`; only allows "crossref" or "bibl" as values for `@type` | uses `<ref type="url" target="theURL">`. | `type="url"` seems redundant anyway, I don't see a reason to not use the jTEI convention. |
+
+A very basic schema, which re-uses jTEI and additionally allows for `<formula>` tags inside paragraphs, could look like the following:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<grammar xmlns="http://relaxng.org/ns/structure/1.0"
+         xmlns:xlink="http://www.w3.org/1999/xlink"
+         xmlns:tei="http://www.tei-c.org/ns/1.0"
+         xmlns:teix="http://www.tei-c.org/ns/Examples"
+         datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes"
+         ns="http://www.tei-c.org/ns/1.0">
+
+    <include href="https://vault.tei-c.org/P5/current/xml/tei/custom/schema/relaxng/tei_jtei.rng">
+        
+        <define name="p">
+            <element name="p">
+                <zeroOrMore>
+                    <choice>
+                        <element name="formula">
+                            <attribute name="notation"/>
+                            <text/>
+                        </element>
+                        <ref name="macro.paraContent"/>
+                    </choice>
+                </zeroOrMore>
+            </element>
+        </define>
+
+    </include>
+</grammar>
+```
